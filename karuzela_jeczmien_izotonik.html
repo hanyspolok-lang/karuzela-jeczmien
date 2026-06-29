@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Sok z Jęczmienia — naturalny izotonik</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root{
+    --soil:     #14210f;
+    --leaf-deep:#1f3d1a;
+    --leaf:     #4c7a35;
+    --leaf-bright:#8bc34a;
+    --husk:     #f2ecd9;
+    --cream:    #faf7ee;
+    --gold:     #d8b35a;
+    --ink:      #14210f;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  body{ font-family:'Inter', sans-serif; }
+
+  .page{
+    width:1080px;
+    height:1350px;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    page-break-after:always;
+  }
+
+  /* ===== shared texture ===== */
+  .blade{
+    position:absolute;
+    border-radius:50% 50% 50% 4%;
+    opacity:.14;
+  }
+
+  .eyebrow{
+    font-family:'Inter', sans-serif;
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+  }
+
+  .display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    line-height:1.04;
+  }
+
+  .body-text{
+    font-family:'Inter', sans-serif;
+    font-weight:400;
+    line-height:1.5;
+  }
+
+  .footer-tag{
+    position:absolute;
+    bottom:56px;
+    left:64px;
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:20px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    opacity:.55;
+  }
+
+  .pagecount{
+    position:absolute;
+    bottom:56px;
+    right:64px;
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:22px;
+    opacity:.55;
+  }
+
+  /* ===================== SLIDE 1 — HOOK ===================== */
+  #s1{ background: linear-gradient(160deg, var(--leaf-deep) 0%, var(--soil) 70%); color: var(--cream); justify-content:center; align-items:flex-start; padding:96px 80px; }
+  #s1 .blade.a{ width:900px; height:900px; background:var(--leaf); top:-380px; right:-360px; }
+  #s1 .blade.b{ width:520px; height:520px; background:var(--leaf-bright); bottom:-260px; left:-200px; opacity:.10; }
+  #s1 .eyebrow{ color: var(--leaf-bright); margin-bottom:36px; }
+  #s1 .display{ font-size:104px; color:var(--cream); max-width:880px; }
+  #s1 .display .accent{ color:var(--leaf-bright); }
+  #s1 .sub{ margin-top:40px; font-size:32px; max-width:760px; color:#cfe3c0; font-weight:500; }
+  #s1 .badge{
+    position:absolute; bottom:140px; left:80px;
+    display:flex; align-items:center; gap:18px;
+  }
+  #s1 .badge .dot{ width:14px; height:14px; border-radius:50%; background:var(--leaf-bright); }
+  #s1 .badge span{ font-size:24px; color:var(--cream); opacity:.8; font-weight:500; }
+
+  /* ===================== SLIDE 2 — PROBLEM ===================== */
+  #s2{ background: var(--husk); color: var(--ink); padding:96px 80px; justify-content:center; }
+  #s2 .eyebrow{ color: var(--leaf); margin-bottom:32px; }
+  #s2 .display{ font-size:68px; max-width:860px; margin-bottom:56px; }
+  #s2 .row{ display:flex; align-items:flex-start; gap:28px; margin-bottom:34px; max-width:880px; }
+  #s2 .row .mark{ font-family:'Fraunces', serif; font-size:40px; font-weight:600; color:var(--gold); flex-shrink:0; width:56px; }
+  #s2 .row p{ font-size:30px; line-height:1.45; }
+  #s2 .closer{ margin-top:24px; font-family:'Fraunces', serif; font-size:34px; font-style:italic; color:var(--leaf-deep); max-width:760px; }
+
+  /* ===================== SLIDE 3 — NAWODNIENIE ===================== */
+  #s3{ background: linear-gradient(180deg, #ffffff 0%, var(--husk) 100%); color:var(--ink); padding:96px 80px; justify-content:flex-start; }
+  #s3 .num{ font-family:'Fraunces', serif; font-size:30px; color:var(--leaf); font-weight:600; margin-bottom:8px; }
+  #s3 .eyebrow{ color:var(--leaf); }
+  #s3 .display{ font-size:64px; margin-top:24px; margin-bottom:48px; max-width:860px; }
+  #s3 .stat-card{
+    background: var(--soil); color: var(--cream); border-radius:28px;
+    padding:48px 52px; margin-bottom:40px; max-width:920px;
+  }
+  #s3 .stat-card .big{ font-family:'Fraunces', serif; font-size:88px; color:var(--leaf-bright); line-height:1; }
+  #s3 .stat-card .label{ font-size:26px; margin-top:12px; opacity:.85; }
+  #s3 .body-text{ font-size:30px; max-width:840px; }
+
+  /* ===================== SLIDE 4 — ELEKTROLITY ===================== */
+  #s4{ background: var(--leaf-deep); color:var(--cream); padding:96px 80px; }
+  #s4 .num{ font-family:'Fraunces', serif; font-size:30px; color:var(--leaf-bright); font-weight:600; margin-bottom:8px; }
+  #s4 .eyebrow{ color: var(--leaf-bright); }
+  #s4 .display{ font-size:60px; margin-top:24px; margin-bottom:44px; max-width:860px; color:var(--cream); }
+  #s4 .pills{ display:flex; flex-wrap:wrap; gap:16px; margin-bottom:44px; max-width:920px; }
+  #s4 .pill{
+    border:2px solid var(--leaf-bright); border-radius:100px;
+    padding:14px 28px; font-size:26px; font-weight:600; color:var(--leaf-bright);
+  }
+  #s4 .note{
+    border-left:6px solid var(--gold); padding-left:32px; max-width:820px;
+  }
+  #s4 .note p{ font-size:29px; line-height:1.5; color:#e6ecd9; }
+
+  /* ===================== SLIDE 5 — TABELA ===================== */
+  #s5{ background: var(--cream); color:var(--ink); padding:88px 72px; }
+  #s5 .display{ font-size:56px; margin-bottom:48px; max-width:880px; }
+  #s5 .compare{ display:flex; gap:28px; }
+  #s5 .col{ flex:1; border-radius:28px; padding:42px 36px; }
+  #s5 .col.bad{ background:#efe6da; }
+  #s5 .col.good{ background:var(--leaf-deep); color:var(--cream); }
+  #s5 .col-title{ font-family:'Fraunces', serif; font-weight:600; font-size:30px; margin-bottom:28px; display:flex; align-items:center; gap:12px; }
+  #s5 .col.bad .col-title{ color:#9c5a3c; }
+  #s5 .col.good .col-title{ color:var(--leaf-bright); }
+  #s5 .item{ font-size:24px; line-height:1.4; margin-bottom:20px; padding-left:30px; position:relative; }
+  #s5 .item::before{ content:''; position:absolute; left:0; top:8px; width:14px; height:14px; border-radius:50%; }
+  #s5 .col.bad .item::before{ background:#b3503a; }
+  #s5 .col.good .item::before{ background:var(--leaf-bright); }
+
+  /* ===================== SLIDE 6 — JAK STOSOWAĆ ===================== */
+  #s6{ background: var(--husk); color:var(--ink); padding:96px 80px; }
+  #s6 .eyebrow{ color:var(--leaf); margin-bottom:28px; }
+  #s6 .display{ font-size:62px; margin-bottom:52px; max-width:860px; }
+  #s6 .steps{ display:flex; flex-direction:column; gap:30px; margin-bottom:48px; }
+  #s6 .step{ display:flex; align-items:center; gap:30px; }
+  #s6 .step .circle{
+    width:78px; height:78px; border-radius:50%; background:var(--leaf-deep); color:var(--leaf-bright);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-size:34px; font-weight:600; flex-shrink:0;
+  }
+  #s6 .step p{ font-size:30px; }
+  #s6 .tip{
+    background:var(--gold); color:var(--soil); border-radius:24px; padding:32px 36px; max-width:900px;
+    font-size:25px; line-height:1.5; font-weight:500;
+  }
+  #s6 .tip b{ font-weight:800; }
+
+  /* ===================== SLIDE 7 — CTA ===================== */
+  #s7{ background: linear-gradient(160deg, var(--soil) 0%, var(--leaf-deep) 100%); color:var(--cream); justify-content:center; align-items:flex-start; padding:96px 80px; position:relative; }
+  #s7 .blade.a{ width:760px; height:760px; background:var(--leaf-bright); bottom:-340px; right:-260px; opacity:.12; }
+  #s7 .display{ font-size:76px; max-width:840px; margin-bottom:36px; }
+  #s7 .display .accent{ color:var(--leaf-bright); }
+  #s7 .sub{ font-size:30px; max-width:680px; color:#cfe3c0; margin-bottom:64px; font-weight:500; }
+  #s7 .cta-box{
+    background: var(--leaf-bright); color: var(--soil); border-radius:22px;
+    padding:32px 44px; display:inline-flex; align-items:center; gap:20px;
+    font-family:'Fraunces', serif; font-weight:600; font-size:34px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ SLIDE 1 ============ -->
+<div class="page" id="s1" data-document-role="page" data-label="Okładka — Hook">
+  <div class="blade a"></div>
+  <div class="blade b"></div>
+  <div class="eyebrow">Green Ways · Lato 2026</div>
+  <div class="display">Twój najlepszy<br>izotonik na lato?<br><span class="accent">To nie jest<br>kolorowy napój.</span></div>
+  <div class="sub">To proste, żywe i w 100% naturalne. Poznaj Sok z Młodego Jęczmienia →</div>
+  <div class="badge"><div class="dot"></div><span>Sok z Młodego Jęczmienia Green Ways</span></div>
+</div>
+
+<!-- ============ SLIDE 2 ============ -->
+<div class="page" id="s2" data-document-role="page" data-label="Problem">
+  <div class="eyebrow">Problem</div>
+  <div class="display">W upały organizm gubi więcej niż wodę</div>
+  <div class="row"><div class="mark">01</div><p>Wraz z potem tracimy kluczowe jony — potas, magnez, sód.</p></div>
+  <div class="row"><div class="mark">02</div><p>Zwykła woda nie zawsze radzi sobie z odwodnieniem na poziomie komórki.</p></div>
+  <div class="row"><div class="mark">03</div><p>Sklepowy izotonik? Często to syrop glukozowy, aspartam i chemiczne izolaty.</p></div>
+  <div class="closer">Jest lepsze rozwiązanie — i jest naturalne.</div>
+</div>
+
+<!-- ============ SLIDE 3 ============ -->
+<div class="page" id="s3" data-document-role="page" data-label="Mechanizm — Nawodnienie">
+  <div class="num">Mechanizm 1</div>
+  <div class="eyebrow">Nawodnienie komórkowe</div>
+  <div class="display">Gasi pragnienie tam, gdzie naprawdę trzeba</div>
+  <div class="stat-card">
+    <div class="big">1g : 100ml</div>
+    <div class="label">proszku Jęczmienia GW na chłodną wodę — proporcja zbliżona do osmolalności naszych płynów ustrojowych</div>
+  </div>
+  <p class="body-text">Dzięki tej naturalnej strukturze płyn błyskawicznie przenika przez błony komórkowe, nawadniając organizm głębiej niż zwykła woda.</p>
+</div>
+
+<!-- ============ SLIDE 4 ============ -->
+<div class="page" id="s4" data-document-role="page" data-label="Mechanizm — Elektrolity i alkalizacja">
+  <div class="num">Mechanizm 2</div>
+  <div class="eyebrow">Żywe elektrolity + alkalizacja</div>
+  <div class="display">Naturalny bank minerałów, ułożony przez przyrodę</div>
+  <div class="pills">
+    <div class="pill">Potas</div>
+    <div class="pill">Magnez</div>
+    <div class="pill">Wapń</div>
+    <div class="pill">Sód</div>
+    <div class="pill">Cynk</div>
+    <div class="pill">Żelazo</div>
+  </div>
+  <div class="note">
+    <p>Wysiłek i upał prowadzą do zakwaszenia organizmu (dług tlenowy). Chlorofil zawarty w Jęczmieniu działa alkalizująco — neutralizuje nadmiar kwasów i wspiera odporność.</p>
+  </div>
+</div>
+
+<!-- ============ SLIDE 5 ============ -->
+<div class="page" id="s5" data-document-role="page" data-label="Porównanie">
+  <div class="display">Komercyjny izotonik vs Sok z Jęczmienia GW</div>
+  <div class="compare">
+    <div class="col bad">
+      <div class="col-title">✕ Komercyjny izotonik</div>
+      <div class="item">Izolaty przemysłowo-chemiczne</div>
+      <div class="item">Syrop glukozowy, aspartam</div>
+      <div class="item">Martwy, pasteryzowany produkt</div>
+      <div class="item">Chwilowy skok cukru i sodu</div>
+    </div>
+    <div class="col good">
+      <div class="col-title">✓ Sok z Jęczmienia GW</div>
+      <div class="item">100% naturalna matryca odżywcza</div>
+      <div class="item">Zero rafinowanego cukru</div>
+      <div class="item">W pełni żywy produkt (RAW)</div>
+      <div class="item">Głębokie odżywienie i alkalizacja</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SLIDE 6 ============ -->
+<div class="page" id="s6" data-document-role="page" data-label="Jak stosować">
+  <div class="eyebrow">Przygotowanie</div>
+  <div class="display">Twój domowy izotonik w 3 krokach</div>
+  <div class="steps">
+    <div class="step"><div class="circle">1</div><p>5 g proszku Jęczmienia GW (czubata łyżeczka)</p></div>
+    <div class="step"><div class="circle">2</div><p>Chłodna lub letnia woda niegazowana — nigdy gorąca</p></div>
+    <div class="step"><div class="circle">3</div><p>Wstrząśnij i pij powoli, małymi łykami</p></div>
+  </div>
+  <div class="tip"><b>Wskazówka:</b> smak może się delikatnie różnić — od trawiastego do pokrzywowego. To dowód, że produkt jest żywy i naturalny, a nie standaryzowany chemicznie.</div>
+</div>
+
+<!-- ============ SLIDE 7 ============ -->
+<div class="page" id="s7" data-document-role="page" data-label="CTA">
+  <div class="blade a"></div>
+  <div class="eyebrow" style="color:#8bc34a;">Twój ruch</div>
+  <div class="display">Zadbaj o nawodnienie<br><span class="accent">tak, jak robi to natura</span></div>
+  <div class="sub">Chcesz wiedzieć więcej albo wypróbować Sok z Jęczmienia Green Ways?</div>
+  <div class="cta-box">💬 Napisz do swojego Doradcy GW</div>
+</div>
+
+</body>
+</html>
